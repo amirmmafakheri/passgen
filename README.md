@@ -16,23 +16,40 @@ A secure, lightweight command-line password generator written in C.
 ## Usage
 
 ### Build
+
 On Linux / macOS:
+
 ```bash
 gcc passgen.c -o passgen
-Run
-Bash
+```
+
+### Run
+
+```bash
 ./passgen <length>
-Example:
+```
 
-Bash
+### Example
+
+```bash
 ./passgen 16
-Output:
+```
 
+### Output
+
+```text
 k9#mP2$xY7@wQ!eS
-Requirements
-POSIX-compliant OS (Linux, macOS, BSD) with access to /dev/urandom.
+```
 
-Minimum requested password length: 4 characters.
+---
 
-License
+## Requirements
+
+- POSIX-compliant OS (Linux, macOS, BSD) with access to `/dev/urandom`.
+- Minimum requested password length: 4 characters.
+
+---
+
+## License
+
 MIT License
