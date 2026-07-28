@@ -1,12 +1,15 @@
 # PassGen 🔑
 
-A simple command-line password generator written in C.  
-It generates secure random passwords containing:
+A secure, lightweight command-line password generator written in C.
 
-- Lowercase letters `a-z`
-- Uppercase letters `A-Z`
-- Digits `0-9`
-- Special characters `!@#$%^&*`
+---
+
+## Features
+
+- **Cryptographically Secure:** Uses `/dev/urandom` instead of pseudo-random generators (`rand()`).
+- **Guaranteed Diversity:** Ensures every generated password contains at least one lowercase letter, uppercase letter, digit, and special character.
+- **Unbiased Distribution:** Eliminates modulo bias using rejection sampling.
+- **Randomized Layout:** Applies the Fisher-Yates shuffle to avoid predictable character placement.
 
 ---
 
@@ -16,36 +19,20 @@ It generates secure random passwords containing:
 On Linux / macOS:
 ```bash
 gcc passgen.c -o passgen
-```
-
-On Windows (MinGW):
-```bash
-gcc passgen.c -o passgen.exe
-```
-
-### Run
-```bash
+Run
+Bash
 ./passgen <length>
-```
-
 Example:
-```bash
-./passgen 35
-```
 
+Bash
+./passgen 16
 Output:
-```
-Aj9&bM8#xY$2kP7@wQ!eS0hR
-```
 
----
+k9#mP2$xY7@wQ!eS
+Requirements
+POSIX-compliant OS (Linux, macOS, BSD) with access to /dev/urandom.
 
-## Notes
-- Default RNG uses `rand()` seeded with `time(NULL)`.  
-- For production-grade security, consider replacing `rand()` with a cryptographically secure RNG (e.g., `/dev/urandom` on Linux or `BCryptGenRandom` on Windows).  
-- This project is kept simple for educational purposes.
+Minimum requested password length: 4 characters.
 
----
-
-## License
+License
 MIT License
