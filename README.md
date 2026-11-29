@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="passgen-banner.png" alt="PassGen" width="100%">
+</p>
 # PassGen 🔑
 
 A secure, lightweight command-line password generator written in C.
